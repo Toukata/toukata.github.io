@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Java + Trading Roadmap v4 (Daily Routine)</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#12161c,#e6f2ec);--mute:light-dark(#5c6670,#9db3a8);--line:light-dark(#e4e8e6,#1d3329);--soft:light-dark(#f3f6f4,#0b2017);--g:light-dark(#00a86b,#2fd08f);--onG:light-dark(#ffffff,#03130c);--pink:light-dark(#ffd6e0,#5b2635)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--g);text-decoration-thickness:2px;text-underline-offset:3px}
+.top{background:var(--g);color:var(--onG);padding:calc(env(safe-area-inset-top,0px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 26px max(5vw,16px,env(safe-area-inset-left,0px))}
+.links{display:flex;gap:6px;flex-wrap:wrap;max-width:1240px;margin:0 auto 18px}
+.links a{color:var(--onG);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--onG) 45%,transparent)}
+.links a[aria-current]{background:var(--onG);color:var(--g)}
+.top .in{max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(28px,4.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0;font-weight:800}
+.top p{margin:8px 0 0;opacity:.92}
+.page{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:28px max(5vw,16px,env(safe-area-inset-right,0px)) 60px max(5vw,16px,env(safe-area-inset-left,0px))}
+.toc{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;font-size:14px}
+.toc summary{font-weight:800;font-size:15px;cursor:pointer;padding:6px 0}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:12px}
+.toc li a{display:block;padding:4px 0;text-decoration:none;color:var(--mute)}
+.toc li a:hover{color:var(--ink)}
+article{max-width:780px}
+article>h1:first-child{display:none}
+article h2{font-size:26px;line-height:1.2;letter-spacing:-.01em;margin:44px 0 10px;padding-top:14px;border-top:1.5px solid var(--ink);scroll-margin-top:12px}
+article h2:first-of-type{margin-top:0}
+article h3{font-size:19px;margin:28px 0 6px;scroll-margin-top:12px}
+article p,article li{max-width:70ch}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{border-bottom:1.5px solid var(--ink);font-weight:700}
+ul.task-list,ul:has(>li>input[type=checkbox]){list-style:none;padding-left:0}
+li:has(>input[type=checkbox]){display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+li>input[type=checkbox]{width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:var(--g);cursor:pointer}
+li.done{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--g)}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--mute);margin:0 0 24px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:16px}.toc{position:static;max-height:none;border:1.5px solid var(--line);border-radius:10px;padding:6px 14px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}article h2{font-size:22px}}
+@media print{.top,.toc,.note{display:none}.page{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="links"><a href="../index.html">Planner</a><a href="index.html">Documents</a><a href="#" aria-current="page">This document</a></nav>
+  <div class="in"><h1>Java + Trading Roadmap v4 (Daily
+Routine)</h1><p>Updated 8 Dec 2026</p></div>
+</header>
+<div class="page">
+  <details class="toc" open><summary>Contents</summary><ul>
+<li><a href="#whats-new-in-version-4"
+id="toc-whats-new-in-version-4">What's new in version 4</a></li>
+<li><a href="#year-at-a-glance" id="toc-year-at-a-glance">Year at a
+glance</a></li>
+<li><a href="#daily-routines" id="toc-daily-routines">Daily
+routines</a></li>
+<li><a href="#languages" id="toc-languages">Languages</a></li>
+<li><a href="#jlpt-n2-exam-sunday-4-july-2027"
+id="toc-jlpt-n2-exam-sunday-4-july-2027">JLPT N2 (exam Sunday 4 July
+2027)</a></li>
+<li><a href="#uk-driving-test" id="toc-uk-driving-test">UK driving
+test</a></li>
+<li><a href="#term-calendar" id="toc-term-calendar">Term
+calendar</a></li>
+<li><a href="#when-you-fall-behind" id="toc-when-you-fall-behind">When
+you fall behind</a></li>
+<li><a href="#when-you-get-ahead" id="toc-when-you-get-ahead">When you
+get ahead</a></li>
+<li><a href="#staying-motivated" id="toc-staying-motivated">Staying
+motivated</a></li>
+<li><a href="#breaks-and-free-time" id="toc-breaks-and-free-time">Breaks
+and free time</a></li>
+<li><a
+href="#phase-1-java-foundations--python-refresh--how-markets-work-8-dec-2026--22-jan-2027"
+id="toc-phase-1-java-foundations--python-refresh--how-markets-work-8-dec-2026--22-jan-2027">Phase
+1: Java foundations + Python refresh + how markets work (8 Dec 2026 – 22
+Jan 2027)</a></li>
+<li><a
+href="#phase-2-databases-spring-boot-and-vue--pandas--charts-risk-and-paper-trading-25-jan--30-apr-2027"
+id="toc-phase-2-databases-spring-boot-and-vue--pandas--charts-risk-and-paper-trading-25-jan--30-apr-2027">Phase
+2: Databases, Spring Boot and Vue + pandas + charts, risk and paper
+trading (25 Jan – 30 Apr 2027)</a></li>
+<li><a
+href="#phase-3-middleware-concurrency-and-project-2--c--one-strategy-on-paper-3-may--30-sep-2027"
+id="toc-phase-3-middleware-concurrency-and-project-2--c--one-strategy-on-paper-3-may--30-sep-2027">Phase
+3: Middleware, concurrency and Project 2 + C + one strategy on paper (3
+May – 30 Sep 2027)</a></li>
+<li><a
+href="#phase-4-microservices--c--trading-hong-kong-1-oct--21-nov-2027"
+id="toc-phase-4-microservices--c--trading-hong-kong-1-oct--21-nov-2027">Phase
+4: Microservices + C++ + trading Hong Kong (1 Oct – 21 Nov
+2027)</a></li>
+<li><a
+href="#phase-5-interview-preparation--c-sdk-project--trading-on-maintenance-22-nov-2027--jan-2028"
+id="toc-phase-5-interview-preparation--c-sdk-project--trading-on-maintenance-22-nov-2027--jan-2028">Phase
+5: Interview preparation + C++ SDK project + trading on maintenance (22
+Nov 2027 – Jan 2028)</a></li>
+<li><a href="#reading-plan" id="toc-reading-plan">Reading plan</a></li>
+<li><a href="#ongoing-habits-and-resources"
+id="toc-ongoing-habits-and-resources">Ongoing habits and
+resources</a></li>
+</ul></details>
+  <article id="doc" data-doc="roadmap-v4">
+    <p class="note">Tick boxes here are saved in this browser. Use Back up on the planner page to copy them to another device.</p>
+<h2 id="whats-new-in-version-4">What's new in version 4</h2>
+<p>Every day now follows your notebook routine: up at 06:00, gym twice,
+reading 21:30–22:30, sleep at 22:30, and Sunday afternoons off. Each day
+touches everything in a sustainable way: a long Java block, a shorter
+side-language block, trading (or a trading review), reading and the
+gym.</p>
+<ul>
+<li><strong>One main language and one side language.</strong> Java is
+the main language all year. The side language rotates: Python until
+April, C over the summer, then C++ from October. You don't study four
+languages at once, but every one gets real time.</li>
+<li><strong>US stocks.</strong> Paper trade the US open (14:30 UK) on
+free-day Tuesdays and Thursdays, and the last US half hour (20:30–21:00
+UK) on Thursday evenings, until the JLPT on 4 July 2027; the time this
+frees goes to JLPT. Programming and employability come first, so trading
+is the first thing cut when time is short; your Python trading tools
+count as programming practice too.</li>
+<li><strong>At home, trade Hong Kong.</strong> In Beijing time the US
+open is after your bedtime, but Hong Kong opens at 09:30, which matches
+the 9 AM trading slot in your notebook.</li>
+</ul>
+<ul>
+<li><strong>Build first, video second.</strong> Every topic starts with
+something you make, and videos fill the gaps; coding books are optional
+references only. The nightly reading list is now self-improvement,
+trading psychology and career books.</li>
+<li><strong>Trading restart.</strong> Since your earlier trading didn't
+work out, Phase 1 opens with a post-mortem of your old trades, and each
+cause of loss becomes a rule in your new plan.</li>
+<li><strong>English-only resources</strong> throughout.</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Hours a week</th>
+<th>Java</th>
+<th>Side language</th>
+<th>Trading</th>
+<th>JLPT (until 4 Jul)</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Class week</td>
+<td>13</td>
+<td>5–6</td>
+<td>1</td>
+<td>1, plus Sunday mock from April</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Free week</td>
+<td>30</td>
+<td>13</td>
+<td>3</td>
+<td>2–3, plus Sunday mock from April</td>
+<td>7</td>
+</tr>
+<tr class="odd">
+<td>Dissertation (Jun – 10 Sep)</td>
+<td>21</td>
+<td>7</td>
+<td>3, then 6 after 4 Jul</td>
+<td>2, plus Sunday mock</td>
+<td>7</td>
+</tr>
+<tr class="even">
+<td>Home (Oct–Jan)</td>
+<td>25, plus 10 LeetCode and 5 job applications</td>
+<td>8</td>
+<td>6</td>
+<td>Done</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Assumptions</strong> (tell me if any are wrong):</p>
+<ul>
+<li>Confirmed: a 30-minute walk each way, and a 30–60 minute gym session
+straight after class (17:30–18:30 in the routine; on a shorter session,
+the spare time goes to Java).</li>
+<li>Your dissertation is due around 10 September (planned to that date;
+adjust once you know the exact day), and home is mainland China.</li>
+<li>Target levels: Java employable; Python practical; C and C++ solid
+foundations plus one project each, with the C++ project aimed at game
+SDKs.</li>
+</ul>
+<h2 id="year-at-a-glance">Year at a glance</h2>
+<p>The <a href="../index.html">planner's year strip</a> shows every day
+of this plan, filled in as you tick.</p>
+<p>The free weeks carry the heavy Java work, the dissertation slows the
+summer, and the pace picks up again from October at home.</p>
+<h2 id="daily-routines">Daily routines</h2>
+<p>The no-class day follows your notebook exactly, with each work block
+given a job. The class day keeps the same start and end and fits about 2
+hours of study between dinner and reading.</p>
+<h3 id="class-day-monfri-classes-95">Class day (Mon–Fri, classes
+9–5)</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>06:00–06:30</td>
+<td>Wake, check notebook, wash, breakfast</td>
+</tr>
+<tr class="even">
+<td>06:30–07:30</td>
+<td>Gym</td>
+</tr>
+<tr class="odd">
+<td>07:30–08:00</td>
+<td>Shower</td>
+</tr>
+<tr class="even">
+<td>08:00–08:30</td>
+<td>Side language: one practice problem</td>
+</tr>
+<tr class="odd">
+<td>08:30–09:00</td>
+<td>Commute</td>
+</tr>
+<tr class="even">
+<td>09:00–17:00</td>
+<td>Classes</td>
+</tr>
+<tr class="odd">
+<td>17:00–17:30</td>
+<td>Commute</td>
+</tr>
+<tr class="even">
+<td>17:30–18:30</td>
+<td>Gym</td>
+</tr>
+<tr class="odd">
+<td>18:30–19:00</td>
+<td>Shower</td>
+</tr>
+<tr class="even">
+<td>19:00–19:30</td>
+<td>Dinner</td>
+</tr>
+<tr class="odd">
+<td>19:30–21:00</td>
+<td><strong>Mon–Wed, Fri:</strong> Java. <strong>Thu:</strong> Java
+until 20:00, JLPT 20:00–20:30, then paper trade the last US half hour
+20:30–21:00</td>
+</tr>
+<tr class="even">
+<td>21:00–21:30</td>
+<td>Relax</td>
+</tr>
+<tr class="odd">
+<td>21:30–22:30</td>
+<td>Read</td>
+</tr>
+<tr class="even">
+<td>22:30</td>
+<td>Sleep</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="no-class-day-free-weeks-and-every-saturday">No-class day (free
+weeks, and every Saturday)</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>06:00–06:30</td>
+<td>Wake, check notebook, wash, breakfast</td>
+</tr>
+<tr class="even">
+<td>06:30–07:30</td>
+<td>Gym</td>
+</tr>
+<tr class="odd">
+<td>07:30–08:00</td>
+<td>Shower</td>
+</tr>
+<tr class="even">
+<td>08:00–09:00</td>
+<td>Free</td>
+</tr>
+<tr class="odd">
+<td>09:00–12:00</td>
+<td>Java, deep work</td>
+</tr>
+<tr class="even">
+<td>12:00–13:00</td>
+<td>Make and eat lunch; reflect on what to change</td>
+</tr>
+<tr class="odd">
+<td>13:00–14:15</td>
+<td>Side language</td>
+</tr>
+<tr class="even">
+<td>14:15–14:30</td>
+<td>Tue and Thu: trading prep (news, key levels, today's plan). Wed:
+JLPT until 16:15 (trading again after 4 Jul). Mon and Fri: Java until
+16:00</td>
+</tr>
+<tr class="odd">
+<td>14:30–16:00</td>
+<td>Paper trade the US open</td>
+</tr>
+<tr class="even">
+<td>16:00–16:15</td>
+<td>Journal today's trades</td>
+</tr>
+<tr class="odd">
+<td>16:15–17:15</td>
+<td>Java project work</td>
+</tr>
+<tr class="even">
+<td>17:15–18:00</td>
+<td>Practice problems in the side language</td>
+</tr>
+<tr class="odd">
+<td>18:00–19:15</td>
+<td>Make and eat dinner, rest</td>
+</tr>
+<tr class="even">
+<td>19:15–20:15</td>
+<td>Gym</td>
+</tr>
+<tr class="odd">
+<td>20:15–20:45</td>
+<td>Shower</td>
+</tr>
+<tr class="even">
+<td>20:45–21:30</td>
+<td>Relax</td>
+</tr>
+<tr class="odd">
+<td>21:30–22:30</td>
+<td>Read</td>
+</tr>
+<tr class="even">
+<td>22:30</td>
+<td>Sleep</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="variations">Variations</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Change from the routines above</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Saturday</td>
+<td>No-class day, but 14:15–14:45 becomes a weekly trading review (US
+market closed); 14:45–15:15 JLPT; 15:15–16:00 Java</td>
+</tr>
+<tr class="even">
+<td>Sunday (half rest)</td>
+<td>Morning as usual; 08:30–09:00 weekly review and plan; 09:00–11:00
+Java; 11:00–12:00 side language. From 4 Apr to 27 Jun instead:
+08:00–10:40 full mock N2 paper, 10:45–11:15 weekly review, 11:15–12:00
+Java; <strong>free from 12:00</strong>; evening gym and reading as
+usual</td>
+</tr>
+<tr class="odd">
+<td>Dissertation weekdays (Jun – 10 Sep; no-class day from 11 Sep)</td>
+<td>09:00–12:00 becomes dissertation; Java moves to 13:00–14:15 and
+16:15–17:15; trading on Tue and Thu and JLPT on Wed until 4 Jul (then
+trading Tue–Thu), with Java in that slot on Mon and Fri</td>
+</tr>
+<tr class="even">
+<td>Home weekdays (Oct–Jan, Beijing time)</td>
+<td>08:00–09:00 LeetCode; 09:15–11:00 Hong Kong open on Tue–Thu (prep,
+then paper trade), Java on Mon and Fri; 11:00–12:00 job applications;
+13:00–16:00 Java (Phase 4 topics, then interview prep); 16:00–17:00 C++;
+17:00–18:00 LeetCode or a mock interview</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Clock changes:</strong> from 15 to 26 March 2027 US clocks
+have changed but UK clocks haven't, so the US open is 13:30 and the last
+hour is 19:00–20:00 UK time.</li>
+<li><strong>Swap rule:</strong> if a dissertation day needs more time,
+take it from afternoon Java, never from sleep or the gym.</li>
+</ul>
+<h2 id="languages">Languages</h2>
+<p>Java gets the long block every day until you apply. The side block
+rotates so each language gets months of focus rather than minutes, and
+each one ends with something for your GitHub.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Language</th>
+<th>Role</th>
+<th>When</th>
+<th>Target level</th>
+<th>Ends with</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Java</td>
+<td>Main</td>
+<td>All year</td>
+<td>Employable (the target job)</td>
+<td>Projects 1 and 2</td>
+</tr>
+<tr class="even">
+<td>Python</td>
+<td>Side</td>
+<td>8 Dec – 30 Apr</td>
+<td>Practical: scripts and data analysis</td>
+<td>Trading-journal analysis and a backtest in pandas</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Side</td>
+<td>3 May – 30 Sep</td>
+<td>Solid foundations</td>
+<td>A small C library (dynamic array and hash map) with tests</td>
+</tr>
+<tr class="even">
+<td>C++</td>
+<td>Side</td>
+<td>1 Oct – Jan 2028</td>
+<td>Solid foundations, modern C++17</td>
+<td>A C++ client SDK that calls your Project 2 login and payment
+API</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Why this order:</strong> you already know Python, and it
+powers your trading analysis. C teaches memory and pointers, which makes
+C++ much easier. C++ comes last, when you have the most free time.</li>
+<li><strong>Fits the job:</strong> game SDKs are often written in C++ on
+the client side, talking to a Java backend like Project 2. The C++
+project shows both sides.</li>
+<li><strong>Practice problems:</strong> use the current side language
+for daily practice, and switch to Java for LeetCode once interview prep
+starts in Phase 5.</li>
+</ul>
+<h3 id="how-youll-learn-each-topic">How you'll learn each topic</h3>
+<p>Build first, then watch a video only where you get stuck. Spend at
+most 20% of a block watching and 80% writing code.</p>
+<ol type="1">
+<li>Read the topic's goal in the checklist and pick the matching build
+below.</li>
+<li>Start building straight away, even if you only half understand
+it.</li>
+<li>When stuck for 20 minutes, watch the relevant part of a video (see
+Resources), then go back to building.</li>
+<li>Commit to GitHub at the end of every session, and tick the box only
+when the build works.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Topic</th>
+<th>Build this</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Java collections, generics</td>
+<td>A word-frequency counter for a text file</td>
+</tr>
+<tr class="even">
+<td>Streams, file I/O</td>
+<td>Read your trading journal CSV in Java and print stats with
+streams</td>
+</tr>
+<tr class="odd">
+<td>Design patterns</td>
+<td>The Phase 1 console app</td>
+</tr>
+<tr class="even">
+<td>SQL, MySQL</td>
+<td>A database for your gym log: schema, queries, indexes,
+<code>EXPLAIN</code></td>
+</tr>
+<tr class="odd">
+<td>Spring core, Spring Boot</td>
+<td>Turn the gym log into a REST API</td>
+</tr>
+<tr class="even">
+<td>Vue</td>
+<td>A front end for the gym-log API, then Project 1</td>
+</tr>
+<tr class="odd">
+<td>Linux, Docker</td>
+<td>Run Project 1 and MySQL with Docker Compose</td>
+</tr>
+<tr class="even">
+<td>Redis</td>
+<td>Add caching and a login rate limit to Project 1</td>
+</tr>
+<tr class="odd">
+<td>Concurrency</td>
+<td>Download price data for 20 stocks in parallel with a thread
+pool</td>
+</tr>
+<tr class="even">
+<td>Kafka</td>
+<td>Publish Project 1's login events to Kafka and consume them</td>
+</tr>
+<tr class="odd">
+<td>Spring Cloud</td>
+<td>Split Project 2 into services</td>
+</tr>
+<tr class="even">
+<td>Python, pandas</td>
+<td>Trading-journal analysis and a backtest</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Dynamic array and hash map library</td>
+</tr>
+<tr class="even">
+<td>C++</td>
+<td>Game client SDK for Project 2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="jlpt-n2-exam-sunday-4-july-2027">JLPT N2 (exam Sunday 4 July
+2027)</h2>
+<p>You're going from N3 to N2 in about seven months, studying in your
+own style in the JLPT slots. In the UK the July exam runs at SOAS, the
+University of Leicester and King's College London; registration opens
+around March and has filled within weeks before, so register on day
+one.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Slot</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Thursday evening, class weeks</td>
+<td>20:00–20:30</td>
+</tr>
+<tr class="even">
+<td>Wednesday afternoon, free days and dissertation days</td>
+<td>14:15–16:15</td>
+</tr>
+<tr class="odd">
+<td>Saturday</td>
+<td>14:45–15:15</td>
+</tr>
+<tr class="even">
+<td>Sunday morning, from 4 Apr to 27 Jun</td>
+<td>08:00–10:40, full mock N2 paper</td>
+</tr>
+<tr class="odd">
+<td>Commute walks (optional)</td>
+<td>08:30–09:00 and 17:00–17:30 on class days</td>
+</tr>
+</tbody>
+</table></div>
+<ul class="task-list">
+<li><label><input type="checkbox" />Note when JLPT registration opens at
+your chosen centre (around March)</label></li>
+<li><label><input type="checkbox" />Register for N2, July 2027, on the
+day registration opens</label></li>
+<li><label><input type="checkbox" />A full mock N2 paper every Sunday
+from 4 Apr to 27 Jun (12 papers); log your score per section in the
+notebook</label></li>
+<li><label><input type="checkbox" />Use each mock's weakest section to
+decide what the week's JLPT slots focus on</label></li>
+<li><label><input type="checkbox" />Exam week: light review only, and
+rest the day before</label></li>
+<li><label><input type="checkbox" />Sit the exam on Sunday 4 July 2027
+(results usually around late August)</label></li>
+<li><label><input type="checkbox" />From 5 Jul, the Wednesday and
+Thursday JLPT slots go back to trading</label></li>
+</ul>
+<h2 id="uk-driving-test">UK driving test</h2>
+<p>The theory test falls in a run of class weeks, so revision takes the
+JLPT slots for the three weeks before it. The practical test has to be
+passed in Great Britain, so aim to take it before you move home in late
+September.</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />8–26 Feb: the Thursday and Saturday
+JLPT slots become theory revision, including hazard perception
+practice</label></li>
+<li><label><input type="checkbox" />Sit the theory test on Saturday 27
+Feb 2027</label></li>
+<li><label><input type="checkbox" />Book the practical test as soon as
+you've passed the theory; waiting lists can be long</label></li>
+<li><label><input type="checkbox" />Once the practical date is set, add
+lessons by taking time from trading first, then the side language, never
+Java, sleep or the gym</label></li>
+<li><label><input type="checkbox" />Pass the practical before moving
+home (the theory pass certificate lasts 2 years)</label></li>
+</ul>
+<h2 id="term-calendar">Term calendar</h2>
+<p>You have about 12 free weeks before your dissertation, and that's
+where most of the deep work happens.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Dates</th>
+<th>What's on</th>
+<th>Routine</th>
+<th>Main focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8–18 Dec 2026</td>
+<td>Classes</td>
+<td>Class day</td>
+<td>Java setup, syntax refresh, OOP; Python refresh; trading
+post-mortem</td>
+</tr>
+<tr class="even">
+<td>21 Dec – 22 Jan</td>
+<td>Christmas break</td>
+<td>No-class day</td>
+<td>Collections, modern Java, design patterns, Phase 1 app; trading
+setup</td>
+</tr>
+<tr class="odd">
+<td>25–29 Jan</td>
+<td>Classes</td>
+<td>Class day</td>
+<td>SQL basics</td>
+</tr>
+<tr class="even">
+<td>1–5 Feb</td>
+<td>Free week</td>
+<td>No-class day</td>
+<td>SQL, intensive</td>
+</tr>
+<tr class="odd">
+<td>8 Feb – 12 Mar</td>
+<td>Classes</td>
+<td>Class day</td>
+<td>MySQL internals, Spring core; pandas; charts and risk; driving
+theory test 27 Feb</td>
+</tr>
+<tr class="even">
+<td>15 Mar – 9 Apr</td>
+<td>Easter break</td>
+<td>No-class day</td>
+<td>Spring Boot, Vue, build Project 1 (habit app); start paper
+trading</td>
+</tr>
+<tr class="odd">
+<td>12–30 Apr</td>
+<td>Classes</td>
+<td>Class day</td>
+<td>Finish Project 1; journal analysis in Python</td>
+</tr>
+<tr class="even">
+<td>3–14 May</td>
+<td>Free</td>
+<td>No-class day</td>
+<td>Linux, Docker; start C</td>
+</tr>
+<tr class="odd">
+<td>17–28 May</td>
+<td>Classes on 17 and 24–28 May; 18–21 May free</td>
+<td>Mixed</td>
+<td>Redis</td>
+</tr>
+<tr class="even">
+<td>31 May – 15 Aug</td>
+<td>Dissertation</td>
+<td>Dissertation weekdays</td>
+<td>Concurrency, JVM, Kafka, Project 2 core; C; JLPT N2 on 4 Jul</td>
+</tr>
+<tr class="odd">
+<td>16 Aug – 10 Sep</td>
+<td>Dissertation final push</td>
+<td>Dissertation, all day</td>
+<td>Java and trading paused; 3 practice problems a week</td>
+</tr>
+<tr class="even">
+<td>11–30 Sep</td>
+<td>Deadline passed</td>
+<td>No-class day</td>
+<td>Finish Project 2; graduation admin; move home</td>
+</tr>
+<tr class="odd">
+<td>1 Oct 2027 – Jan 2028</td>
+<td>Graduated, at home</td>
+<td>Home weekdays</td>
+<td>Microservices, C++, interview prep, applications</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="when-you-fall-behind">When you fall behind</h2>
+<p>Falling behind on a 14-month plan is normal, so the response is
+decided in advance. At the Sunday review, compare the boxes you've
+ticked against the dates, then follow the row that matches.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>How far behind</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 week or less</td>
+<td>Catch up within the week: trading slots become Java, and practice
+problems switch to Java. Don't move any dates.</td>
+</tr>
+<tr class="even">
+<td>2–3 weeks</td>
+<td>Drop trading to the Saturday review only. Skip items marked
+<em>optional if behind</em>. Use the next catch-up window below.</td>
+</tr>
+<tr class="odd">
+<td>4 weeks or more</td>
+<td>Re-plan at the Sunday review: push the rest of the current phase
+back and shrink that phase's side-language checklist so Java gets its
+time. Tell me and I'll redo the dates.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cut in this order:</strong> trading sessions first, then
+optional Java items, then the side language (C before C++, and the C++
+SDK's scope before its basics), then the Python backtest.</p>
+<p><strong>Never cut:</strong> sleep, both gym sessions, Projects 1 and
+2, and Phase 5 interview prep. Reading can shrink to 30 minutes on a
+hard week, but don't drop it.</p>
+<p><strong>Catch-up windows already in the calendar:</strong></p>
+<ul>
+<li>1–5 Feb free week (SQL only needs about half of it)</li>
+<li>18–21 May, the free days between classes</li>
+<li>11–30 Sep, if Project 2 finishes early</li>
+<li>1–7 Oct, the settling-in week at home</li>
+</ul>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Never catch up by sleeping less or skipping the gym; it slows every
+week after.</li>
+<li>If you're ill or have a bad week, skip it rather than squeezing two
+weeks into one, and apply the table above.</li>
+<li>A box is done when the build works, not when you've watched the
+video.</li>
+<li>If you're ahead, follow the next section.</li>
+</ul>
+<h2 id="when-you-get-ahead">When you get ahead</h2>
+<p>Treat extra time as time to bank toward getting hired, not a reason
+to add new topics. Check at the Sunday review, and only act once you've
+been ahead for two reviews in a row, so one good week doesn't fool
+you.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>How far ahead</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A few days</td>
+<td>Start the next block early. Add nothing new.</td>
+</tr>
+<tr class="even">
+<td>1–2 weeks</td>
+<td>Do one stretch item for your current project (list below), then
+start the next block.</td>
+</tr>
+<tr class="odd">
+<td>3 weeks or more</td>
+<td>Bring the next phase forward or start applying early. Tell me and
+I'll pull the dates in.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Spend extra time in this order:</strong></p>
+<ol type="1">
+<li>Make the projects stronger, because interviewers ask about them
+most</li>
+<li>Start NeetCode 150 early, at 2–3 problems a week in Java</li>
+<li>Look for a part-time or remote internship, or contribute to an
+open-source Java project</li>
+<li>Start the next side language early (for example C during Easter if
+Python is done)</li>
+<li>Extra trading time, but only once the first four are on track</li>
+</ol>
+<p><strong>Stretch items by project:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Project</th>
+<th>Stretch item</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phase 1 console app</td>
+<td>Unit tests with JUnit, and a GitHub Actions build</td>
+</tr>
+<tr class="even">
+<td>Project 1 (habit app)</td>
+<td>Add habit reminders with web push, or wrap it as a native iOS app
+with Capacitor</td>
+</tr>
+<tr class="odd">
+<td>Project 2 (game SDK backend)</td>
+<td>Load test it with k6 or JMeter and put the requests-per-second
+figure on your CV</td>
+</tr>
+<tr class="even">
+<td>Python trading tools</td>
+<td>Turn the journal analysis into a small Streamlit dashboard</td>
+</tr>
+<tr class="odd">
+<td>C library</td>
+<td>Benchmark your hash map against a simple linear search</td>
+</tr>
+<tr class="even">
+<td>C++ SDK</td>
+<td>Add retries and an offline queue for failed requests</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rules:</strong></p>
+<ul>
+<li>Being ahead never changes sleep, the gym, reading or Sunday
+afternoon rest.</li>
+<li>Being ahead on the side language or trading doesn't make up for
+being behind on Java.</li>
+<li>If you're 2 or more weeks ahead at a phase checkpoint, take one full
+rest day as a reward.</li>
+</ul>
+<h2 id="staying-motivated">Staying motivated</h2>
+<p>Motivation comes and goes, so the plan is built to run without it.
+Your fixed routine does most of the work; these habits cover the
+rest.</p>
+<ol type="1">
+<li><strong>Rely on the routine, not on feeling motivated.</strong> On a
+bad day, the rule is to start, not to finish: open IntelliJ and write
+one line. Once you've started, you'll usually keep going.</li>
+<li><strong>Never miss twice.</strong> One missed day doesn't matter. If
+you skip a Java block, the next one happens no matter what, even if it's
+only 20 minutes.</li>
+<li><strong>Make progress visible.</strong> Your GitHub commit graph,
+ticked boxes and phase checkpoints show the progress. Each Sunday, write
+one sentence in the notebook about something you can do now that you
+couldn't a week ago, and read them back on low days.</li>
+<li><strong>Think in weeks, not the whole 14 months.</strong> Aim for
+the next deliverable ("finish the word counter by Sunday"), not January
+2028.</li>
+<li><strong>Keep your reason in front of you.</strong> Write it on the
+first page of the notebook and glue in a printout of the job post.</li>
+<li><strong>Plan for the hard stretches now.</strong> Expect dips during
+8 Feb – 12 Mar (five straight class weeks), June to August (dissertation
+stress) and October (home with no timetable, and the first rejections).
+They're normal, not failure.</li>
+<li><strong>Get someone to check on you.</strong> Swap a short update
+every Sunday with a friend or coursemate who's also learning
+something.</li>
+<li><strong>Reward phase endings.</strong> Choose the rewards now (table
+below) so you can look forward to them.</li>
+<li><strong>Keep trading from hurting your mood.</strong> A losing paper
+trade is data for the journal, not a verdict on you, and the trading
+block is capped so a bad session can't eat into Java time.</li>
+<li><strong>Protect the basics.</strong> Sleep, both gym sessions and
+nightly reading keep your energy up, which is why they're never
+cut.</li>
+</ol>
+<p><strong>My reason for doing this:</strong> <em>write it here and on
+the first page of the notebook</em></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Checkpoint</th>
+<th>Date</th>
+<th>My reward</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Phase 1 done</td>
+<td>22 Jan 2027</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Project 1 done</td>
+<td>30 Apr 2027</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Dissertation submitted</td>
+<td>~10 Sep 2027</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Project 2 done</td>
+<td>30 Sep 2027</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Microservices done</td>
+<td>21 Nov 2027</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Applications sent</td>
+<td>Jan 2028</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>If motivation stays gone for weeks, with low mood, poor sleep or
+losing interest in things you normally enjoy, that's more than a
+motivation problem. Talk to your university's wellbeing service or
+someone you trust rather than pushing through alone.</p>
+<h2 id="breaks-and-free-time">Breaks and free time</h2>
+<p>The best breaks move your body and rest your eyes; the worst have an
+endless feed or a "one more" loop.</p>
+<h3 id="how-to-rest">How to rest</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Break</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Between study blocks (5–10 min)</td>
+<td>Stand up and walk; look at something far away for 20 seconds;
+stretch neck, shoulders and hips; drink water; when stuck on a bug, take
+2–3 slow breaths (two inhales through the nose, one long exhale through
+the mouth). Leave the phone where it is.</td>
+</tr>
+<tr class="even">
+<td>Lunch (12:00–13:00)</td>
+<td>Eat away from your desk; get 10 minutes of daylight outside if you
+can; a nap of up to 20 minutes is fine, longer leaves you groggy and
+hurts sleep.</td>
+</tr>
+<tr class="odd">
+<td>Evening wind-down (20:45–21:30)</td>
+<td>Calm things only: music, a call with family or friends, light
+stretching, the notebook reflection. Tidy your desk and write tomorrow's
+first task. Dim screens before reading.</td>
+</tr>
+<tr class="even">
+<td>Sunday afternoon</td>
+<td>Fully off: friends, outdoors, cooking, a hobby.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="what-to-avoid">What to avoid</h3>
+<ul>
+<li><strong>Short-form video and social media during breaks.</strong>
+Ten minutes becomes forty-five and leaves your attention scattered. Keep
+your phone in another room during study blocks and set app time
+limits.</li>
+<li><strong>Gaming or binge-watching on weeknights.</strong> Save them
+for Sunday afternoon, with an end time.</li>
+<li><strong>Checking charts or trading apps outside your trading
+slots.</strong> Idle chart-watching leads to impulse trades, which is
+where your earlier losses came from. Move trading apps off your home
+screen.</li>
+<li><strong>Coding videos as "relaxation".</strong> They're neither rest
+nor progress; learn in build blocks, rest in breaks.</li>
+<li><strong>Caffeine after about 14:00, alcohol on weeknights, heavy
+late meals.</strong> All of them hurt sleep, and the 06:00 start depends
+on it.</li>
+<li><strong>Staying up past 22:30.</strong> One late night costs the
+next morning's gym session and study block.</li>
+<li><strong>Overtraining.</strong> Keep one of the two daily gym
+sessions light, and take an easier week roughly every month.</li>
+<li><strong>Hustle content and comparing yourself to others.</strong>
+Compare yourself only with last week's notebook.</li>
+<li><strong>New commitments.</strong> A new project, course or hobby
+quietly takes study hours. Put ideas on a "later" list in the notebook
+for after January 2028.</li>
+</ul>
+<h2
+id="phase-1-java-foundations--python-refresh--how-markets-work-8-dec-2026--22-jan-2027">Phase
+1: Java foundations + Python refresh + how markets work (8 Dec 2026 – 22
+Jan 2027)</h2>
+<p>Java starts now, on 8 Dec, at refresh pace since you've covered the
+basics at university. The Christmas break does the heavy lifting, so
+Phase 1 still finishes on 22 Jan. Python starts as a refresh, since
+you've already covered it at university.</p>
+<h3 id="java">Java</h3>
+<p><strong>8–13 Dec · class week: setup and syntax refresh</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Install JDK 21, IntelliJ IDEA and
+Git; create a GitHub account</label></li>
+<li><label><input type="checkbox" />Variables, types, operators, control
+flow, methods</label></li>
+<li><label><input type="checkbox" />Arrays and <code>String</code> /
+<code>StringBuilder</code></label></li>
+<li><label><input type="checkbox" />Git basics: commit, branch, merge,
+push</label></li>
+</ul>
+<p><strong>14–20 Dec · class week: object-oriented
+programming</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Classes, objects, constructors,
+encapsulation</label></li>
+<li><label><input type="checkbox" />Inheritance and
+polymorphism</label></li>
+<li><label><input type="checkbox" />Interfaces vs abstract
+classes</label></li>
+<li><label><input type="checkbox" /><code>static</code>,
+<code>final</code>, and <code>equals()</code> / <code>hashCode()</code>
+/ <code>toString()</code></label></li>
+</ul>
+<p><strong>21–27 Dec · Christmas break: collections, generics,
+exceptions</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><code>List</code>, <code>Set</code>,
+<code>Map</code>, <code>Queue</code> and when to use each</label></li>
+<li><label><input type="checkbox" />How <code>HashMap</code> works
+inside (hashing, buckets, resizing)</label></li>
+<li><label><input type="checkbox" /><code>ArrayList</code> vs
+<code>LinkedList</code></label></li>
+<li><label><input type="checkbox" />Generics</label></li>
+<li><label><input type="checkbox" />Exceptions: checked vs unchecked,
+try-with-resources</label></li>
+</ul>
+<p><strong>28 Dec – 3 Jan · Christmas break: modern Java and build
+tools</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Lambdas, functional interfaces,
+streams, <code>Optional</code></label></li>
+<li><label><input type="checkbox" />File I/O</label></li>
+<li><label><input type="checkbox" />Maven: <code>pom.xml</code>,
+dependencies, build lifecycle</label></li>
+</ul>
+<p><strong>4–15 Jan · free: design patterns</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Singleton, Factory,
+Builder</label></li>
+<li><label><input type="checkbox" />Strategy, Observer, Template
+Method</label></li>
+<li><label><input type="checkbox" />Proxy (needed later to understand
+Spring AOP)</label></li>
+</ul>
+<p><strong>18–22 Jan · free: milestone</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Build a console app (library or
+inventory system) using at least 3 design patterns</label></li>
+<li><label><input type="checkbox" />Push it to GitHub with a
+README</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> you can
+explain OOP and <code>HashMap</code> internals out loud</label></li>
+</ul>
+<h3 id="python-side-language">Python (side language)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Refresh: data types, functions, list
+and dict comprehensions, classes, exceptions</label></li>
+<li><label><input type="checkbox" />Virtual environments and
+<code>pip</code></label></li>
+<li><label><input type="checkbox" />Files and CSV with the
+<code>csv</code> module</label></li>
+<li><label><input type="checkbox" />Write a script that saves daily
+price data for one stock to CSV (for example with the
+<code>yfinance</code> package)</label></li>
+</ul>
+<h3 id="day-trading">Day trading</h3>
+<p><strong>8–18 Dec · class weeks: post-mortem of your old
+trading</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Download your old broker statements
+and list your last 20–50 trades</label></li>
+<li><label><input type="checkbox" />For each losing trade, note why: no
+stop loss, position too big, no written plan, revenge trade, chasing,
+holding a loser</label></li>
+<li><label><input type="checkbox" />Write down your 3 biggest causes of
+loss</label></li>
+<li><label><input type="checkbox" />Turn each cause into a rule for your
+new trading plan (for example: every trade has a stop before
+entry)</label></li>
+<li><label><input type="checkbox" />Skim the basics you already know and
+fill any gaps: bid, ask, spread, order types, US hours in UK time
+(14:30–21:00)</label></li>
+<li><label><input type="checkbox" />Instruments: shares, ETFs, index
+futures, CFDs and spread bets, and what leverage does to
+losses</label></li>
+</ul>
+<p><strong>21 Dec – 22 Jan · break: costs, rules and setup</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Broker costs: commission, spread,
+overnight financing, FX fees on USD trades</label></li>
+<li><label><input type="checkbox" />Read a broker's risk warning on how
+many retail CFD accounts lose money</label></li>
+<li><label><input type="checkbox" />How trading gains are taxed in the
+UK (check HMRC guidance)</label></li>
+<li><label><input type="checkbox" />Pick ONE thing to trade (for example
+SPY, QQQ or a handful of large-cap US stocks)</label></li>
+<li><label><input type="checkbox" />Set up TradingView and a paper
+trading account (no real money)</label></li>
+<li><label><input type="checkbox" />Watch the US open live a few
+afternoons, just observing, with no trades</label></li>
+</ul>
+<h3 id="reading">Reading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />5 books this phase, one at a
+time</label></li>
+</ul>
+<h2
+id="phase-2-databases-spring-boot-and-vue--pandas--charts-risk-and-paper-trading-25-jan--30-apr-2027">Phase
+2: Databases, Spring Boot and Vue + pandas + charts, risk and paper
+trading (25 Jan – 30 Apr 2027)</h2>
+<p>Class weeks cover theory in the evenings, and the four-week Easter
+break is when Project 1 gets built. Python turns into your trading
+analysis tool.</p>
+<h3 id="java-1">Java</h3>
+<p><strong>25 Jan – 5 Feb · class week, then free week: SQL</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />SELECT, JOIN, GROUP BY, HAVING,
+subqueries</label></li>
+<li><label><input type="checkbox" />Schema design and
+normalisation</label></li>
+<li><label><input type="checkbox" />Practise on LeetCode's SQL problems
+(most of this in the free week)</label></li>
+</ul>
+<p><strong>8–19 Feb · class weeks: MySQL internals</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Indexes: B+ tree, composite and
+covering indexes, leftmost-prefix rule</label></li>
+<li><label><input type="checkbox" />Reading <code>EXPLAIN</code>
+output</label></li>
+<li><label><input type="checkbox" />Transactions, ACID, isolation
+levels, MVCC, locks</label></li>
+</ul>
+<p><strong>22 Feb – 12 Mar · class weeks: Spring core</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />JDBC basics</label></li>
+<li><label><input type="checkbox" />Spring IoC and dependency
+injection</label></li>
+<li><label><input type="checkbox" />Spring AOP</label></li>
+<li><label><input type="checkbox" />One weekend: MariaDB vs MySQL
+differences, and SQL Server's T-SQL (optional if behind)</label></li>
+</ul>
+<p><strong>15–21 Mar · Easter week 1: Spring Boot and
+MyBatis</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Spring Boot: REST controllers,
+validation, global exception handling, profiles</label></li>
+<li><label><input type="checkbox" />MyBatis: mappers, dynamic SQL,
+pagination; then MyBatis-Plus</label></li>
+</ul>
+<p><strong>22–28 Mar · Easter week 2: front end</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />HTML and CSS (flexbox, basic
+layout)</label></li>
+<li><label><input type="checkbox" />JavaScript ES6+:
+<code>let</code>/<code>const</code>, arrow functions, promises,
+<code>async</code>/<code>await</code></label></li>
+<li><label><input type="checkbox" />Vue 3 basics, Element Plus,
+Axios</label></li>
+</ul>
+<p><strong>29 Mar – 9 Apr · Easter weeks 3–4: build Project 1, a habit
+app</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Backend: accounts and login, habits,
+daily check-ins and streaks, plus admin roles (RBAC) and operation
+logging</label></li>
+<li><label><input type="checkbox" />Vue front end connected to the API:
+today's habits, a check-in button, streaks, a stats chart, and an admin
+page for managing users</label></li>
+</ul>
+<p><strong>12–30 Apr · class weeks: finish Project 1</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Make it a PWA (web app manifest and
+service worker) so it installs like an app on Windows and iPhone; fix
+bugs, tidy code, add screenshots and a README</label></li>
+<li><label><input type="checkbox" />Push to GitHub</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> you can
+explain how a request goes from browser to database and
+back</label></li>
+</ul>
+<h3 id="python-side-language-1">Python (side language)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />NumPy basics, then pandas:
+DataFrames, filtering, groupby, dates</label></li>
+<li><label><input type="checkbox" />Plotting with
+matplotlib</label></li>
+<li><label><input type="checkbox" />Journal analysis script: win rate,
+average win and loss in R, expectancy, max drawdown, equity
+curve</label></li>
+<li><label><input type="checkbox" />Backtest your trading-plan setup on
+historical data (for example with
+<code>backtesting.py</code>)</label></li>
+<li><label><input type="checkbox" />Push both to GitHub with a
+README</label></li>
+</ul>
+<h3 id="day-trading-1">Day trading</h3>
+<p><strong>25 Jan – 12 Mar · mostly class weeks (evenings, TradingView
+bar replay)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Candlesticks and timeframes
+(1-minute to daily)</label></li>
+<li><label><input type="checkbox" />Trend, support and
+resistance</label></li>
+<li><label><input type="checkbox" />Volume, VWAP, moving averages; two
+or three indicators at most</label></li>
+<li><label><input type="checkbox" />Position sizing: risk at most 1% of
+the account per trade</label></li>
+<li><label><input type="checkbox" />Stop placement, risk-to-reward, and
+a daily loss limit</label></li>
+<li><label><input type="checkbox" />Write version 1 of your trading plan
+by 12 Mar</label></li>
+</ul>
+<p><strong>15 Mar – 9 Apr · Easter: start paper trading</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Paper trade the US open on Tue and
+Thu (13:30 UK until 26 Mar, 14:30 from 29 Mar)</label></li>
+<li><label><input type="checkbox" />Only trade setups written in your
+plan</label></li>
+<li><label><input type="checkbox" />Journal every trade: entry, exit,
+reason, result in R, emotion</label></li>
+</ul>
+<p><strong>12–30 Apr · class weeks</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Paper trade the last US half hour
+(20:30–21:00) on Thursday evenings</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> 20+
+paper trades journalled, first monthly review run through your Python
+script</label></li>
+</ul>
+<h3 id="reading-1">Reading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />IB Business textbook (about 4
+weeks), then 10 books, one at a time</label></li>
+</ul>
+<h2
+id="phase-3-middleware-concurrency-and-project-2--c--one-strategy-on-paper-3-may--30-sep-2027">Phase
+3: Middleware, concurrency and Project 2 + C + one strategy on paper (3
+May – 30 Sep 2027)</h2>
+<p>The dissertation comes first from June. Java drops to about 20 hours
+a week, C gets 45 minutes most days, and everything pauses from 16 Aug
+for the final push before the deadline around 10 Sep. Project 2 is
+finished afterwards, before you move home.</p>
+<h3 id="java-2">Java</h3>
+<p><strong>3–14 May · free: Linux and Docker</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Common Linux commands, permissions,
+processes, logs</label></li>
+<li><label><input type="checkbox" />Docker images and containers; Docker
+Compose</label></li>
+<li><label><input type="checkbox" />Run MySQL and Redis in Docker, then
+deploy the habit app online with HTTPS (iPhone installs need it) and
+install it on your Windows PC and iPhone</label></li>
+</ul>
+<p><strong>17–28 May · mixed: Redis</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Data types and their use
+cases</label></li>
+<li><label><input type="checkbox" />Cache-aside pattern; cache
+penetration, breakdown and avalanche</label></li>
+<li><label><input type="checkbox" />Distributed locks
+(Redisson)</label></li>
+<li><label><input type="checkbox" />Persistence: RDB vs AOF</label></li>
+</ul>
+<p><strong>31 May – 27 Jun · dissertation: concurrency</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Threads, <code>synchronized</code>,
+<code>volatile</code>, the Java memory model</label></li>
+<li><label><input type="checkbox" /><code>ReentrantLock</code>, CAS,
+atomic classes</label></li>
+<li><label><input type="checkbox" />Thread pools and their
+parameters</label></li>
+<li><label><input type="checkbox" /><code>ConcurrentHashMap</code>,
+<code>CompletableFuture</code></label></li>
+</ul>
+<p><strong>28 Jun – 18 Jul · dissertation: JVM and Kafka</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />JVM memory areas, garbage
+collectors, class loading</label></li>
+<li><label><input type="checkbox" />Kafka: topics, partitions, consumer
+groups, offsets</label></li>
+<li><label><input type="checkbox" />Delivery guarantees and avoiding
+duplicate consumption</label></li>
+</ul>
+<p><strong>19 Jul – 15 Aug · dissertation: Project 2 core</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Player registration and login with
+JWT</label></li>
+<li><label><input type="checkbox" />Payment order creation and an
+idempotent payment callback</label></li>
+<li><label><input type="checkbox" />Redis for sessions and rate
+limiting</label></li>
+<li><label><input type="checkbox" />Kafka for login and payment
+events</label></li>
+</ul>
+<p><strong>16 Aug – 10 Sep · final dissertation push</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Java and trading on hold apart from
+3 practice problems a week</label></li>
+</ul>
+<p><strong>11–30 Sep · after the deadline: finish Project 2, then move
+home</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Run it all with Docker Compose;
+README on GitHub</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> you can
+explain why your payment callback is safe to receive twice</label></li>
+<li><label><input type="checkbox" />Graduation admin, packing and the
+move home; export this plan as Word or PDF first (see the note in chat
+about using Claude in China)</label></li>
+</ul>
+<h3 id="c-side-language">C (side language)</h3>
+<p><strong>May–June: the language</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Types, control flow, functions,
+header files</label></li>
+<li><label><input type="checkbox" />Pointers, arrays, strings and
+pointer arithmetic</label></li>
+<li><label><input type="checkbox" />Structs, <code>malloc</code> /
+<code>free</code>, and memory bugs</label></li>
+<li><label><input type="checkbox" />Compiling with <code>gcc</code>,
+<code>make</code>, debugging with <code>gdb</code>, leak checks with
+Valgrind (or AddressSanitizer on a Mac)</label></li>
+</ul>
+<p><strong>July – mid-August: the project</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Write a dynamic array and a hash map
+library in C with unit tests</label></li>
+<li><label><input type="checkbox" />Push to GitHub with a README
+explaining your memory management</label></li>
+</ul>
+<h3 id="day-trading-2">Day trading</h3>
+<p><strong>3–28 May: one setup, done well</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Narrow to ONE setup (for example an
+opening-range breakout) and write trading plan v2</label></li>
+<li><label><input type="checkbox" />Learn the common traps: overtrading,
+revenge trading, moving stops</label></li>
+<li><label><input type="checkbox" />Paper trade the US open on free
+Tuesdays and Thursdays</label></li>
+</ul>
+<p><strong>31 May – 15 Aug: measure it (Tue and Thu until 4 Jul, then
+Tue–Thu)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Run your Python journal analysis at
+the end of each month</label></li>
+<li><label><input type="checkbox" />Re-run the backtest after any change
+to the plan</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> 80+
+paper trades by 15 Aug, with expectancy calculated</label></li>
+</ul>
+<p><strong>16 Aug – 30 Sep: pause and review</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Stop trading for the dissertation
+push</label></li>
+<li><label><input type="checkbox" />Review your numbers against the
+go-live gate (see Phase 4)</label></li>
+<li><label><input type="checkbox" />Don't open a live UK account now;
+you're about to leave the UK</label></li>
+</ul>
+<h3 id="reading-2">Reading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />21 books this phase, one at a
+time</label></li>
+</ul>
+<h2
+id="phase-4-microservices--c--trading-hong-kong-1-oct--21-nov-2027">Phase
+4: Microservices + C++ + trading Hong Kong (1 Oct – 21 Nov 2027)</h2>
+<p>Job hunting starts the day you're home: two LeetCode hours and one
+applications hour every weekday, alongside about 25 Java hours a week
+for microservices. C++ drops to an hour a day. Trading restarts on paper
+because the market and time zone are new.</p>
+<h3 id="java-3">Java</h3>
+<p><strong>1–7 Oct: settle in</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Set up your desk and routine in
+Beijing time</label></li>
+<li><label><input type="checkbox" />Check this company's hiring windows,
+and which graduating class (届) it counts you in</label></li>
+<li><label><input type="checkbox" />Start applying for internships or
+jobs if a window is open</label></li>
+</ul>
+<p><strong>8–21 Oct: Spring Cloud core</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Why microservices, and when not to
+use them</label></li>
+<li><label><input type="checkbox" />Nacos for service registry and
+config</label></li>
+<li><label><input type="checkbox" />OpenFeign for service-to-service
+calls</label></li>
+<li><label><input type="checkbox" />Spring Cloud Gateway</label></li>
+</ul>
+<p><strong>22 Oct – 4 Nov: resilience and distributed data</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Sentinel: rate limiting and circuit
+breaking</label></li>
+<li><label><input type="checkbox" />Distributed transactions and Seata
+(concepts, optional if behind)</label></li>
+<li><label><input type="checkbox" />Distributed IDs (Snowflake),
+eventual consistency</label></li>
+<li><label><input type="checkbox" />Distributed tracing (concepts,
+optional if behind)</label></li>
+</ul>
+<p><strong>5–14 Nov: split Project 2</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Split into user, payment and gateway
+services</label></li>
+<li><label><input type="checkbox" />Deploy all services with Docker
+Compose</label></li>
+<li><label><input type="checkbox" />Architecture diagram in the
+README</label></li>
+</ul>
+<p><strong>15–21 Nov: testing and documentation</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Unit tests with JUnit 5 and
+Mockito</label></li>
+<li><label><input type="checkbox" />API docs with Swagger /
+OpenAPI</label></li>
+<li><label><input type="checkbox" />A one-page design doc for Project
+2</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong> you can
+draw your architecture and explain each service's job</label></li>
+</ul>
+<h3 id="job-hunting-every-weekday-from-1-oct">Job hunting (every weekday
+from 1 Oct)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />CV version 1 by 7 Oct: Projects 1
+and 2, the Python trading tools and the C library</label></li>
+<li><label><input type="checkbox" />Profiles on BOSS直聘 and LinkedIn;
+pin your best GitHub repos and tidy their READMEs</label></li>
+<li><label><input type="checkbox" />A tracker for every application:
+company, role, date applied, stage, next step</label></li>
+<li><label><input type="checkbox" />Apply to 5–10 roles a week,
+rewriting your CV's top lines to match each job description</label></li>
+<li><label><input type="checkbox" />Check autumn (秋招) and spring
+(春招) recruitment deadlines for your target companies</label></li>
+<li><label><input type="checkbox" />LeetCode: NeetCode 150 in Java at
+about 2 problems a day (done around mid-December)</label></li>
+<li><label><input type="checkbox" />One mock interview a week from
+November</label></li>
+</ul>
+<h3 id="c-side-language-1">C++ (side language)</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Classes, references,
+<code>const</code>, operator overloading</label></li>
+<li><label><input type="checkbox" />RAII, smart pointers
+(<code>unique_ptr</code>, <code>shared_ptr</code>), move
+semantics</label></li>
+<li><label><input type="checkbox" />STL containers and
+algorithms</label></li>
+<li><label><input type="checkbox" />Templates (basics),
+lambdas</label></li>
+<li><label><input type="checkbox" />Building with CMake; testing with
+GoogleTest</label></li>
+</ul>
+<h3 id="day-trading-3">Day trading</h3>
+<p><strong>1–21 Oct: switch to Hong Kong</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Check which brokers are legally
+available to you at home</label></li>
+<li><label><input type="checkbox" />Learn Hong Kong market rules:
+trading 09:30–12:00 and 13:00–16:00, board lots, stamp duty (include it
+in your expectancy)</label></li>
+<li><label><input type="checkbox" />Pick a few liquid stocks or an index
+product and adapt your plan to the 09:30 open</label></li>
+</ul>
+<p><strong>22 Oct – 21 Nov: paper trade the new market</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />At least 4 weeks of paper trading in
+Hong Kong before any real money</label></li>
+</ul>
+<p><strong>The go-live gate: only trade real money if every box is
+ticked</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />100+ paper trades over at least 3
+months, including 20+ in Hong Kong</label></li>
+<li><label><input type="checkbox" />Positive expectancy after all
+costs</label></li>
+<li><label><input type="checkbox" />Followed your plan on at least 9 out
+of 10 trades</label></li>
+<li><label><input type="checkbox" />None of the 3 causes of loss from
+your post-mortem shows up in your last 30 trades</label></li>
+<li><label><input type="checkbox" />Max drawdown you could live with
+emotionally</label></li>
+<li><label><input type="checkbox" />If going live: an amount you could
+lose completely, the smallest position size, the same 1% risk rule and
+daily loss limit</label></li>
+</ul>
+<h3 id="reading-3">Reading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />7 books this phase</label></li>
+</ul>
+<h2
+id="phase-5-interview-preparation--c-sdk-project--trading-on-maintenance-22-nov-2027--jan-2028">Phase
+5: Interview preparation + C++ SDK project + trading on maintenance (22
+Nov 2027 – Jan 2028)</h2>
+<p>Interview prep takes the long block, LeetCode and applications
+continue every weekday, and the C++ SDK stays small in the one-hour
+afternoon slot. If a hiring window opens earlier, apply then; you don't
+need to wait for January.</p>
+<h3 id="java-4">Java</h3>
+<p><strong>22 Nov – 12 Dec: interview knowledge (八股文)</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Java core, collections, concurrency,
+JVM</label></li>
+<li><label><input type="checkbox" />MySQL, Redis, Kafka</label></li>
+<li><label><input type="checkbox" />Spring, Spring Boot, Spring
+Cloud</label></li>
+<li><label><input type="checkbox" />Networking: TCP handshake, HTTP vs
+HTTPS</label></li>
+<li><label><input type="checkbox" />Learn the Chinese terms for the
+topics you've studied, since interviews for this role will likely be in
+Chinese</label></li>
+</ul>
+<p><strong>13–26 Dec: algorithms and system design</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Finish NeetCode 150, then redo every
+problem you got wrong the first time (NeetCode's videos when
+stuck)</label></li>
+<li><label><input type="checkbox" />Basic system design: a login
+service, a game leaderboard</label></li>
+</ul>
+<p><strong>27 Dec 2027 – 9 Jan 2028: CV and practice</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Update your CV with the
+microservices split and the C++ SDK, using concrete numbers</label></li>
+<li><label><input type="checkbox" />Keep up one mock interview a week
+(with friends, or record yourself answering)</label></li>
+<li><label><input type="checkbox" />Be able to justify every design
+decision in your projects</label></li>
+</ul>
+<p><strong>January 2028: apply</strong></p>
+<ul class="task-list">
+<li><label><input type="checkbox" />Check the company's current hiring
+window and requirements</label></li>
+<li><label><input type="checkbox" />Send applications</label></li>
+<li><label><input type="checkbox" /><strong>Checkpoint:</strong>
+applications sent</label></li>
+</ul>
+<h3 id="c-side-language-the-game-sdk-project">C++ (side language): the
+game SDK project</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />A small C++ client SDK that calls
+your Project 2 login and payment API over HTTP (for example with
+cpp-httplib or libcurl)</label></li>
+<li><label><input type="checkbox" />A clean public interface:
+<code>init</code>, <code>login</code>, <code>createOrder</code>,
+callbacks for results</label></li>
+<li><label><input type="checkbox" />An example app that uses the SDK;
+built with CMake, with tests</label></li>
+<li><label><input type="checkbox" />README explaining how the SDK and
+the Java backend fit together</label></li>
+</ul>
+<h3 id="day-trading-4">Day trading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />Cut to 2–3 sessions a week; same
+plan, same risk rules</label></li>
+<li><label><input type="checkbox" />Year review in late December: total
+R, expectancy, live vs paper, hours spent</label></li>
+<li><label><input type="checkbox" />Decide whether trading stays a
+hobby, grows, or stops</label></li>
+</ul>
+<h3 id="reading-4">Reading</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />10 books this phase (fewer if
+interview prep needs the time)</label></li>
+</ul>
+<h2 id="reading-plan">Reading plan</h2>
+<p>One book at a time, one hour a night. Most books take about a week;
+the IB Business textbook gets about four weeks on its own in Phase 2
+(check your edition's length and adjust). That's roughly 55 books plus
+the textbook by January 2028. Since you learn coding by building, the
+nightly list is business, money, discipline, mental health, trading
+psychology and career books: 26 below, matched to each phase. Fill the
+other weeks with anything you enjoy.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Book</th>
+<th>Why now</th>
+<th>Best read in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><em>The Psychology of Money</em> (Housel)</td>
+<td>Money and behaviour</td>
+<td>Phase 1</td>
+</tr>
+<tr class="even">
+<td><em>Atomic Habits</em> (Clear)</td>
+<td>Making the new routine stick</td>
+<td>Phase 1</td>
+</tr>
+<tr class="odd">
+<td><em>Discipline Is Destiny</em> (Holiday)</td>
+<td>Self-discipline</td>
+<td>Phase 1</td>
+</tr>
+<tr class="even">
+<td><em>The Mental Game of Trading</em> (Tendler)</td>
+<td>Fixing what went wrong last time</td>
+<td>Phase 1</td>
+</tr>
+<tr class="odd">
+<td><em>Ultralearning</em> (Young)</td>
+<td>Learning by doing, which suits you</td>
+<td>Phase 1</td>
+</tr>
+<tr class="even">
+<td>IB Business Management textbook (your edition)</td>
+<td>Business foundations; about 4 weeks on its own</td>
+<td>Phase 2</td>
+</tr>
+<tr class="odd">
+<td><em>The Personal MBA</em> (Kaufman)</td>
+<td>Practical business, straight after the textbook</td>
+<td>Phase 2</td>
+</tr>
+<tr class="even">
+<td><em>How to Day Trade for a Living</em> (Aziz)</td>
+<td>Day-trading setups and risk, alongside chart reading and your first
+paper trades</td>
+<td>Phase 2</td>
+</tr>
+<tr class="odd">
+<td><em>Extreme Ownership</em> (Willink, Babin)</td>
+<td>Owning your results, no excuses</td>
+<td>Phase 2</td>
+</tr>
+<tr class="even">
+<td><em>Deep Work</em> (Newport)</td>
+<td>Focus in long study blocks</td>
+<td>Phase 2</td>
+</tr>
+<tr class="odd">
+<td><em>A Random Walk Down Wall Street</em> (Malkiel)</td>
+<td>The sceptic's view of trading</td>
+<td>Phase 2</td>
+</tr>
+<tr class="even">
+<td><em>Trade Your Way to Financial Freedom</em> (Van Tharp)</td>
+<td>Position sizing and expectancy</td>
+<td>Phase 2</td>
+</tr>
+<tr class="odd">
+<td><em>Mindset</em> (Dweck)</td>
+<td>Treating setbacks as practice</td>
+<td>Phase 2</td>
+</tr>
+<tr class="even">
+<td><em>Can't Hurt Me</em> (Goggins)</td>
+<td>Discipline under pressure, for the dissertation months</td>
+<td>Phase 3</td>
+</tr>
+<tr class="odd">
+<td><em>Trading in the Zone</em> (Douglas)</td>
+<td>Trading psychology</td>
+<td>Phase 3</td>
+</tr>
+<tr class="even">
+<td><em>Thinking, Fast and Slow</em> (Kahneman)</td>
+<td>How decisions go wrong</td>
+<td>Phase 3</td>
+</tr>
+<tr class="odd">
+<td><em>Fooled by Randomness</em> (Taleb)</td>
+<td>Luck vs skill</td>
+<td>Phase 3</td>
+</tr>
+<tr class="even">
+<td><em>Man's Search for Meaning</em> (Frankl)</td>
+<td>Perspective</td>
+<td>Phase 3</td>
+</tr>
+<tr class="odd">
+<td><em>The Obstacle Is the Way</em> (Holiday)</td>
+<td>Resilience</td>
+<td>Phase 3</td>
+</tr>
+<tr class="even">
+<td><em>Discipline Equals Freedom</em> (Willink)</td>
+<td>Keeping discipline once you're home with no timetable</td>
+<td>Phase 4</td>
+</tr>
+<tr class="odd">
+<td><em>Market Wizards</em> (Schwager)</td>
+<td>How successful traders think</td>
+<td>Phase 4</td>
+</tr>
+<tr class="even">
+<td><em>Reminiscences of a Stock Operator</em> (Lefèvre)</td>
+<td>Classic trading story</td>
+<td>Phase 4</td>
+</tr>
+<tr class="odd">
+<td><em>So Good They Can't Ignore You</em> (Newport)</td>
+<td>Building career capital</td>
+<td>Phase 4</td>
+</tr>
+<tr class="even">
+<td><em>Range</em> (Epstein)</td>
+<td>Why learning several skills pays off</td>
+<td>Phase 4</td>
+</tr>
+<tr class="odd">
+<td><em>The Pragmatic Programmer</em> (Hunt, Thomas)</td>
+<td>Software career habits, light on code</td>
+<td>Phase 5</td>
+</tr>
+<tr class="even">
+<td><em>The Courage to Be Disliked</em> (Kishimi, Koga)</td>
+<td>Mental health and confidence</td>
+<td>Phase 5</td>
+</tr>
+<tr class="odd">
+<td><em>Soft Skills</em> (Sonmez)</td>
+<td>Job hunting as a developer</td>
+<td>Phase 5</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Optional desk references, not for bedtime:</strong>
+<em>Effective Java</em>, <em>Python for Data Analysis</em>, <em>A Tour
+of C++</em>, <em>Designing Data-Intensive Applications</em>. Look things
+up in them when a build needs it.</li>
+</ul>
+<ul class="task-list">
+<li><label><input type="checkbox" />Keep a one-line note per book: the
+single idea you'll use</label></li>
+</ul>
+<h2 id="ongoing-habits-and-resources">Ongoing habits and resources</h2>
+<p>These run alongside every phase.</p>
+<ul>
+<li><strong>Morning notebook check:</strong> today's blocks and one goal
+for each</li>
+<li><strong>Midday reflection:</strong> during lunch, note what to
+change (from your notebook)</li>
+<li><strong>Practice problems:</strong> in the current side language,
+then in Java from Phase 5</li>
+<li><strong>GitHub:</strong> commit a few times a week so your profile
+shows steady work</li>
+<li><strong>Interview notes:</strong> add to one notes file as you learn
+each topic, so Phase 5 is revision</li>
+<li><strong>Trading journal:</strong> log every trade, paper or live, on
+the same day</li>
+<li><strong>Not financial advice:</strong> this is a learning plan, not
+a recommendation to trade any product</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>University of Helsinki Java Programming MOOC
+(java-programming.mooc.fi)</td>
+<td>Free hands-on Java exercises; ideal for Phase 1</td>
+</tr>
+<tr class="even">
+<td>Spring guides (spring.io/guides)</td>
+<td>Short hands-on Spring projects</td>
+</tr>
+<tr class="odd">
+<td>Amigoscode, Java Brains (YouTube)</td>
+<td>Java and Spring Boot video courses</td>
+</tr>
+<tr class="even">
+<td>Baeldung</td>
+<td>Java and Spring how-to articles</td>
+</tr>
+<tr class="odd">
+<td>freeCodeCamp (YouTube)</td>
+<td>Full free courses: SQL, Docker, Vue, Python</td>
+</tr>
+<tr class="even">
+<td>Redis University, Confluent Developer</td>
+<td>Free hands-on Redis and Kafka courses</td>
+</tr>
+<tr class="odd">
+<td>Corey Schafer (YouTube), Kaggle Learn</td>
+<td>Python and pandas</td>
+</tr>
+<tr class="even">
+<td>CS50 (Harvard, free online)</td>
+<td>C fundamentals, pointers and memory</td>
+</tr>
+<tr class="odd">
+<td>The Cherno (YouTube), learncpp.com</td>
+<td>C++ videos and reference</td>
+</tr>
+<tr class="even">
+<td>NeetCode (YouTube and NeetCode 150 list)</td>
+<td>Algorithm problems with video explanations</td>
+</tr>
+<tr class="odd">
+<td>ByteByteGo (YouTube)</td>
+<td>System design basics</td>
+</tr>
+<tr class="even">
+<td>TradingView</td>
+<td>Charts, bar replay, paper trading</td>
+</tr>
+<tr class="odd">
+<td>FCA website, HMRC guidance</td>
+<td>UK rules on leveraged products; tax on trading gains</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+</div>
+<script>
+{
+const KEY='roadmap-doc-v1',art=document.getElementById('doc'),id=art.dataset.doc;
+let all={};try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){all={}}
+const mine=all[id]||{};
+const boxes=[...art.querySelectorAll('input[type=checkbox]')];
+boxes.forEach((b,i)=>{b.disabled=false;b.checked=!!mine[i];b.setAttribute('aria-label','Done');b.closest('li').classList.toggle('done',b.checked);
+  b.addEventListener('change',()=>{if(b.checked)mine[i]=true;else delete mine[i];all[id]=mine;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}b.closest('li').classList.toggle('done',b.checked)})});
+if(window.innerWidth<900)document.querySelector('.toc').removeAttribute('open');
+}
+</script>
+</body>
+</html>
