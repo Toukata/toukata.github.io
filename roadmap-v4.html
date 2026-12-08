@@ -104,7 +104,7 @@ id="toc-ongoing-habits-and-resources">Ongoing habits and
 resources</a></li>
 </ul></details>
   <article id="doc" data-doc="roadmap-v4">
-    <p class="note">Tick boxes here are saved in this browser. Use Back up on the planner page to copy them to another device.</p>
+    <p class="note">Tick boxes here are saved in this browser, and sync across your devices once sync is turned on from the planner page.</p>
 <h2 id="whats-new-in-version-4">What's new in version 4</h2>
 <p>Every day now follows your notebook routine: up at 06:00, gym twice,
 reading 21:30–22:30, sleep at 22:30, and Sunday afternoons off. Each day
@@ -1830,14 +1830,17 @@ a recommendation to trade any product</li>
 </table></div>
   </article>
 </div>
+<script src="sync.js"></script>
 <script>
 {
 const KEY='roadmap-doc-v1',art=document.getElementById('doc'),id=art.dataset.doc;
-let all={};try{all=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){all={}}
-const mine=all[id]||{};
+const readAll=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}};
 const boxes=[...art.querySelectorAll('input[type=checkbox]')];
-boxes.forEach((b,i)=>{b.disabled=false;b.checked=!!mine[i];b.setAttribute('aria-label','Done');b.closest('li').classList.toggle('done',b.checked);
-  b.addEventListener('change',()=>{if(b.checked)mine[i]=true;else delete mine[i];all[id]=mine;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}b.closest('li').classList.toggle('done',b.checked)})});
+const apply=()=>{const mine=readAll()[id]||{};boxes.forEach((b,i)=>{b.checked=!!mine[i];b.closest('li').classList.toggle('done',b.checked)})};
+boxes.forEach((b,i)=>{b.disabled=false;b.setAttribute('aria-label','Done');
+  b.addEventListener('change',()=>{const all=readAll(),mine=all[id]||{};if(b.checked)mine[i]=true;else delete mine[i];all[id]=mine;try{localStorage.setItem(KEY,JSON.stringify(all))}catch(e){}b.closest('li').classList.toggle('done',b.checked);if(window.RSync)RSync.touch('docs',id)})});
+apply();
+if(window.RSync)RSync.on(s=>{if(s.state==='changed')apply()});
 if(window.innerWidth<900)document.querySelector('.toc').removeAttribute('open');
 }
 </script>

@@ -82,7 +82,7 @@ button.b:focus-visible,.c:focus-visible,.task input:focus-visible,.m:focus-visib
 .save{font-size:13px;color:var(--mute);margin-top:14px}
 @media(max-width:600px){.task{grid-template-columns:3.6em 26px minmax(0,1fr)}.task .k{display:none}.stat b{font-size:24px}.stats{gap:18px}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
-.links{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.links a{color:var(--onG);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--onG) 45%,transparent)}.links a[aria-current]{background:var(--onG);color:var(--g)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}@media(max-width:600px){.months{display:none}}
+.links{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.links a{color:var(--onG);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:20px;border:1.5px solid color-mix(in srgb,var(--onG) 45%,transparent)}.links a[aria-current]{background:var(--onG);color:var(--g)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sync{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.sync .steps{margin:10px 0;padding-left:20px;font-size:15px}.sync .steps li{margin:4px 0}.sync label{display:block;font-weight:600;font-size:15px;margin-top:8px}.sync input{width:100%;max-width:420px;font:16px ui-monospace,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}.sync .fine{font-size:13px;color:var(--mute)}@media(max-width:600px){.months{display:none}}
 </style>
 
 </head>
@@ -123,6 +123,7 @@ button.b:focus-visible,.c:focus-visible,.task input:focus-visible,.m:focus-visib
       <p class="note" id="dNote"></p>
       <p class="save" id="save">Loading your ticks…</p>
       <div class="tools"><button class="b" id="bk">Back up ticks</button><button class="b" id="rs">Restore from backup</button><input type="file" id="rsf" accept=".json,application/json" hidden></div>
+      <div class="sync"><p class="save" id="syncState">Sync is off: ticks stay in this browser.</p><button class="b" id="syncSet">Sync across devices</button><div id="syncForm" hidden><ol class="steps"><li>Open <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Daily%20Roadmap%20sync" target="_blank" rel="noopener">GitHub token settings</a> while signed in to GitHub.</li><li>Leave only the <b>gist</b> box ticked, pick an expiry date, and click Generate token.</li><li>Copy the token, paste it below and save. Do this once on each device.</li></ol><label for="syncTok">GitHub token</label><input id="syncTok" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_..."><div class="tools"><button class="b" id="syncSave">Save and sync</button><button class="b" id="syncOff">Turn off on this device</button></div><p class="fine">Your ticks are kept in a private gist in your GitHub account. The token can only read and write your gists and is stored in this browser only.</p></div></div>
     </section>
     <aside class="panel">
       <div class="mhead"><button class="b" id="mPrev" aria-label="Previous month">←</button><h3 id="mTitle"></h3><button class="b" id="mNext" aria-label="Next month">→</button></div>
@@ -132,6 +133,7 @@ button.b:focus-visible,.c:focus-visible,.task input:focus-visible,.m:focus-visib
   </div>
 </main>
 
+<script src="sync.js"></script>
 <script>
 {
 const pad=n=>String(n).padStart(2,'0');
@@ -368,7 +370,7 @@ $('list').addEventListener('change',e=>{
   const id=e.target.dataset&&e.target.dataset.id;if(!id||!ready)return;
   const day=Object.assign({},state[sel]||{});
   if(e.target.checked)day[id]=true;else delete day[id];
-  state[sel]=day;keepLocal();renderAll();push(sel);
+  state[sel]=day;keepLocal();renderAll();push(sel);if(window.RSync)RSync.touch('planner',sel);
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)});
 $('prev').onclick=()=>go(K(add(P(sel),-1)));$('next').onclick=()=>go(K(add(P(sel),1)));$('tod').onclick=()=>go(today);
@@ -397,11 +399,22 @@ $('rsf').onchange=async e=>{
     const clean={};
     Object.keys(j.planner).forEach(k=>{const v=j.planner[k];if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){const d={};Object.keys(v).forEach(id=>{if(v[id]===true&&/^[a-z]+\d{0,4}$/.test(id))d[id]=true});clean[k]=d}});
     state=clean;keepLocal();
-    if(j.docs&&typeof j.docs==='object'){try{localStorage.setItem(DOCKEY,JSON.stringify(j.docs))}catch(e){}}
+    if(window.RSync)RSync.touch('planner',Object.keys(clean));
+    if(j.docs&&typeof j.docs==='object'){try{localStorage.setItem(DOCKEY,JSON.stringify(j.docs))}catch(e){}if(window.RSync)RSync.touch('docs',Object.keys(j.docs))}
     $('save').textContent='Restored ticks from '+f.name+'.';renderAll();
   }catch(err){$('save').textContent='That file is not a roadmap backup.'}
   e.target.value='';
 };
+const syncText=s=>s.state==='off'?'Sync is off: ticks stay in this browser.':s.state==='syncing'?'Syncing...':s.state==='ok'?`Synced across your devices at ${pad(s.at.getHours())}:${pad(s.at.getMinutes())}.`:s.state==='error'?(s.code===401||s.code===403?'Sync failed: GitHub rejected the token (expired or missing the gist box). Paste a new one.':'Sync failed: offline or GitHub unreachable. It will retry.'):'';
+if(window.RSync){
+  RSync.on(s=>{
+    if(s.state==='changed'){try{state=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}renderAll();return}
+    $('syncState').textContent=syncText(s);$('syncSet').textContent=RSync.enabled()?'Sync settings':'Sync across devices';
+  });
+  $('syncSet').onclick=()=>{$('syncForm').hidden=!$('syncForm').hidden};
+  $('syncSave').onclick=()=>{const v=$('syncTok').value.trim();if(!/^(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}$/.test(v)){$('syncState').textContent="That doesn't look like a GitHub token. It starts with ghp_ or github_pat_.";return}$('syncTok').value='';$('syncForm').hidden=true;RSync.setToken(v)};
+  $('syncOff').onclick=()=>{RSync.off();$('syncForm').hidden=true};
+}else{$('syncSet').hidden=true}
 }
 </script>
 
