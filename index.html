@@ -26,6 +26,12 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .stats{display:flex;gap:28px;flex-wrap:wrap}
 .stat b{display:block;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{font-size:13px;opacity:.9}
+.vers{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:18px;font-size:15px}
+.vers button{font:700 15px "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--onG);background:transparent;color:var(--onG);cursor:pointer}
+.vers button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.vers button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.vers a{color:var(--onG)}
+.task .s a{color:inherit;font-weight:700;text-decoration-color:var(--g);text-underline-offset:3px}
 .strip{margin-top:22px;background:var(--bg);border-radius:10px;padding:12px 12px 10px}
 .months{display:grid;grid-template-columns:repeat(61,minmax(0,1fr));font-size:13px;color:var(--mute);height:18px;overflow:hidden}
 .months span{white-space:nowrap;overflow:visible}
@@ -59,7 +65,7 @@ button.b:focus-visible,.c:focus-visible,.task input:focus-visible,.m:focus-visib
 .task .w{font-weight:500}
 .task .s{display:block;font-size:14px;color:var(--mute);font-weight:400}
 .task .k{font-size:13px;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--mute);white-space:nowrap;margin-top:2px}
-.task .k.java{background:var(--g);color:var(--onG)}
+.task .k.java,.task .k.cpp,.task .k.algo{background:var(--g);color:var(--onG)}
 .task.done .w{text-decoration:line-through;text-decoration-color:var(--g);text-decoration-thickness:2px;color:var(--mute)}
 .task.ev{background:var(--pink);border-radius:8px;padding:12px;border:0;margin-top:8px;grid-template-columns:30px minmax(0,1fr)}
 .task.ev .w{color:var(--pinkink)}
@@ -101,6 +107,10 @@ button.b:focus-visible,.c:focus-visible,.task input:focus-visible,.m:focus-visib
         <div class="stat"><b id="sStreak">0</b><span>day streak</span></div>
         <div class="stat"><b id="sFull">0</b><span>days fully done</span></div>
       </div>
+    </div>
+    <div class="vers" role="group" aria-label="Roadmap version">
+      <button id="vKuro" aria-pressed="true">Kuro plan</button><button id="vOrig" aria-pressed="false">Original</button>
+      <span id="vLinks"><a href="https://claude.ai/artifact/BBpz2GLvyZTQQT53jnXCs4" target="_blank" rel="noopener">Coding map</a></span>
     </div>
     <div class="strip" aria-label="Every day of the plan, filled green as you complete it">
       <div class="months" id="months"></div>
@@ -226,7 +236,7 @@ function dayType(k){
   return inAny(k,CLASS)?'class':'free';
 }
 const cache={};
-function tasks(k){
+function tasksV1(k){
   if(cache[k])return cache[k];
   const dow=P(k).getDay(),ty=dayType(k),jv=(pick(JAVA,k)||[''])[0],sd=pick(SIDE,k)||['',''],tr=(pick(TRADE,k)||[null])[0];
   const jl=k<'2027-07-04',drive=k>='2027-02-08'&&k<='2027-02-26',L=[];
@@ -283,6 +293,161 @@ function tasks(k){
   return cache[k]=L;
 }
 
+/* Version 2, "Kuro plan". Version 1 above is untouched. From V2START each day is version 1 with its coding blocks replaced.
+   Blocks that stay the same keep the same id, so one tick counts in both versions. */
+const V2START='2026-12-22';
+const A=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const LC=(t,s)=>[t,A(`https://leetcode.com/problems/${s}/`,t)];
+const MOOC='https://java-programming.mooc.fi/',PY='https://programming-25.mooc.fi/part-6/',CPP='https://www.learncpp.com/cpp-tutorial/';
+/* Algorithm problems by the Monday their week starts */
+const ALG={
+'2026-12-28':[LC('Two Sum','two-sum'),LC('Group Anagrams','group-anagrams')],
+'2027-01-04':[LC('Valid Palindrome','valid-palindrome'),LC('Top K Frequent Elements','top-k-frequent-elements'),LC('Product of Array Except Self','product-of-array-except-self')],
+'2027-01-11':[LC('Reverse Linked List','reverse-linked-list'),LC('Merge Two Sorted Lists','merge-two-sorted-lists'),LC('Linked List Cycle','linked-list-cycle')],
+'2027-01-18':[LC('Sort an Array','sort-an-array'),LC('Two Sum II','two-sum-ii-input-array-is-sorted'),LC('Longest Consecutive Sequence','longest-consecutive-sequence')],
+'2027-01-25':[LC('Binary Search','binary-search'),LC('Intersection of Two Linked Lists','intersection-of-two-linked-lists'),LC('Remove Nth Node From End','remove-nth-node-from-end-of-list')],
+'2027-02-01':[LC('Reorder List','reorder-list'),LC('Valid Parentheses','valid-parentheses'),LC('Min Stack','min-stack')],
+'2027-02-08':[LC('Last Stone Weight','last-stone-weight'),LC('Kth Largest Element','kth-largest-element-in-an-array'),LC('K Closest Points','k-closest-points-to-origin')],
+'2027-02-15':[LC('Evaluate Reverse Polish Notation','evaluate-reverse-polish-notation'),LC('Daily Temperatures','daily-temperatures'),LC('Best Time to Buy and Sell Stock','best-time-to-buy-and-sell-stock')],
+'2027-02-22':[LC('Longest Substring Without Repeating Characters','longest-substring-without-repeating-characters'),LC('Invert Binary Tree','invert-binary-tree'),LC('Maximum Depth','maximum-depth-of-binary-tree')],
+'2027-03-01':[LC('Same Tree','same-tree'),LC('Diameter of Binary Tree','diameter-of-binary-tree'),LC('Balanced Binary Tree','balanced-binary-tree')],
+'2027-03-08':[LC('Search a 2D Matrix','search-a-2d-matrix'),LC('Koko Eating Bananas','koko-eating-bananas'),LC('Minimum in Rotated Array','find-minimum-in-rotated-sorted-array')],
+'2027-03-15':[LC('Subtree of Another Tree','subtree-of-another-tree'),LC('Lowest Common Ancestor','lowest-common-ancestor-of-a-binary-search-tree'),LC('Level Order Traversal','binary-tree-level-order-traversal')],
+'2027-03-22':[LC('Right Side View','binary-tree-right-side-view'),LC('Count Good Nodes','count-good-nodes-in-binary-tree'),LC('Validate Search Tree','validate-binary-search-tree')],
+'2027-03-29':[LC('Kth Smallest in a Search Tree','kth-smallest-element-in-a-bst'),LC('Build Tree from Traversals','construct-binary-tree-from-preorder-and-inorder-traversal'),LC('LRU Cache','lru-cache')],
+'2027-04-05':[LC('Add Two Numbers','add-two-numbers'),LC('Find the Duplicate Number','find-the-duplicate-number'),LC('Copy List With Random Pointer','copy-list-with-random-pointer')],
+'2027-04-12':[LC('Longest Repeating Character Replacement','longest-repeating-character-replacement'),LC('Permutation in String','permutation-in-string'),LC('3Sum','3sum')],
+'2027-04-19':[LC('Container With Most Water','container-with-most-water'),LC('Search in Rotated Array','search-in-rotated-sorted-array'),LC('Time Based Key Value Store','time-based-key-value-store')],
+'2027-04-26':[LC('Kth Largest in a Stream','kth-largest-element-in-a-stream'),LC('Task Scheduler','task-scheduler'),LC('Merge K Sorted Lists','merge-k-sorted-lists')],
+'2027-05-03':[LC('Climbing Stairs','climbing-stairs'),LC('Min Cost Climbing Stairs','min-cost-climbing-stairs'),LC('House Robber','house-robber')],
+'2027-05-10':[LC('Implement Trie','implement-trie-prefix-tree'),LC('Add and Search Words','design-add-and-search-words-data-structure'),LC('Coin Change','coin-change')],
+'2027-05-17':[LC('Number of Islands','number-of-islands'),LC('Max Area of Island','max-area-of-island'),LC('Clone Graph','clone-graph')],
+'2027-05-24':[LC('Rotting Oranges','rotting-oranges'),LC('Course Schedule','course-schedule'),LC('Course Schedule II','course-schedule-ii')],
+'2027-05-31':[LC('Subsets','subsets'),LC('Combination Sum','combination-sum'),LC('Permutations','permutations')],
+'2027-06-07':[LC('Word Search','word-search'),LC('Maximum Subarray','maximum-subarray'),LC('Jump Game','jump-game')],
+'2027-06-14':[LC('Merge Intervals','merge-intervals'),LC('Insert Interval','insert-interval'),LC('Non-overlapping Intervals','non-overlapping-intervals')],
+'2027-06-21':[LC('House Robber II','house-robber-ii'),LC('Longest Increasing Subsequence','longest-increasing-subsequence'),LC('Word Break','word-break')],
+'2027-06-28':[LC('Unique Paths','unique-paths'),LC('Longest Common Subsequence','longest-common-subsequence'),LC('Longest Palindromic Substring','longest-palindromic-substring')],
+'2027-07-05':[LC('Edit Distance','edit-distance'),LC('Gas Station','gas-station'),LC('Single Number','single-number')],
+'2027-07-12':[LC('Number of 1 Bits','number-of-1-bits'),LC('Redundant Connection','redundant-connection'),LC('Pacific Atlantic Water Flow','pacific-atlantic-water-flow')]};
+/* From, to, topic, what to build */
+const JAVA2=[
+['2026-12-28','2027-01-03',`${A(MOOC+'part-10/1-handling-collections-as-streams','Streams')}, files and Maven`,'Read your trading CSV with streams: number of trades, total profit, best day'],
+['2027-01-04','2027-01-10',`Singleton, Factory and Builder, with ${A('https://refactoring.guru/design-patterns/java','Java examples')}`,'One small example of each pattern'],
+['2027-01-11','2027-01-17',`Strategy, Observer, Template Method and Proxy, with ${A('https://refactoring.guru/design-patterns/java','Java examples')}`,'One small example of each pattern'],
+['2027-01-18','2027-01-24','Milestone: a library or inventory console app using three patterns','Add, remove, search and save to a file; push it to GitHub'],
+['2027-01-25','2027-02-07',`SQL: ${A('https://sqlbolt.com/','SQLBolt')} lessons in order`,'Gym-log database with workouts, exercises and sets tables'],
+['2027-02-08','2027-02-21',`MySQL ${A('https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys','indexes')}, EXPLAIN, transactions and locks`,'Add 100,000 gym-log rows, find a slow query, index it and compare'],
+['2027-02-22','2027-03-14',`JDBC, dependency injection and AOP; start from ${A('https://spring.io/guides/gs/rest-service','this Spring guide')}`,'Gym-log API: add, list and delete a workout'],
+['2027-03-15','2027-03-21',`Spring Boot validation and errors, and ${A('https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/','MyBatis')}`,'Move the gym log to MyBatis and add pages of results'],
+['2027-03-22','2027-03-28',`HTML, CSS, JavaScript and the ${A('https://vuejs.org/tutorial/','Vue tutorial')}`,'One page that lists workouts and adds a new one'],
+['2027-03-29','2027-04-11','Habit app: accounts, habits, check-ins, streaks, admin page','Finish one of those five parts at a time, in that order'],
+['2027-04-12','2027-05-02','Finish the habit app','Make it installable, then fix bugs, then README and screenshots'],
+['2027-05-03','2027-05-16',`Linux commands and the ${A('https://docs.docker.com/get-started/workshop/','Docker workshop')}`,`Habit app ${A('https://spring.io/guides/gs/spring-boot-docker','in a container')}, then online with HTTPS`],
+['2027-05-17','2027-05-30',`${A('https://redis.io/docs/latest/develop/data-types/','Redis data types')}, caching, locks and persistence`,'Add a cache and a login limit to the habit app'],
+['2027-05-31','2027-06-27','Threads, volatile, atomic classes, thread pools, CompletableFuture','Show the i++ problem in code, then fix it two ways'],
+['2027-06-28','2027-07-18',`JVM memory, ${A('https://dev.java/learn/jvm/security-gc/','garbage collection')}, then the ${A('https://kafka.apache.org/quickstart','Kafka quickstart')}`,'Send the habit app\'s login events through Kafka'],
+['2027-07-19','2027-08-15','Game login and payment project: login, payments, Redis, Kafka','Work in that order; end with a test that a repeated payment charges once'],
+['2027-09-11','2027-09-30','Finish the game login and payment project, then move home','One Docker Compose command starts it all; write the README'],
+['2027-10-01','2027-10-07','Settle in: refresh your CV and profiles, and follow up applications',''],
+['2028-01-10','2028-01-31','Interview preparation; keep applying where windows are open','']];
+const CPP2=[
+['2027-02-01','2027-03-14',`${A(CPP+'lvalue-references/','References')}, ${A(CPP+'introduction-to-pointers/','pointers')} and ${A(CPP+'introduction-to-classes/','classes')}; read on from each link`],
+['2027-03-15','2027-05-02',`${A(CPP+'introduction-to-inheritance/','Inheritance')}, ${A(CPP+'virtual-functions/','virtual functions')} and ${A(CPP+'introduction-to-smart-pointers-move-semantics/','smart pointers')}; write your own small vector and shared pointer`],
+['2027-05-03','2027-05-30',`${A(CPP+'function-templates/','Function templates')} and ${A(CPP+'template-classes/','template classes')}; cause a memory leak, then find it`],
+['2027-05-31','2027-07-18',`TCP, then ${A('https://jvns.ca/blog/2017/06/03/async-io-on-linux--select--poll--and-epoll/','select, poll and epoll')}; build an echo server with ${A('https://man7.org/linux/man-pages/man7/epoll.7.html','epoll')} in Docker`],
+['2027-07-19','2027-11-21','Small C++ SDK that calls your login and payment project'],
+['2027-11-22','2028-01-31','Finish the C++ SDK and review C++ interview topics']];
+const EV2={'2027-06-30':'Checkpoint: CV in Chinese finished and two practice interviews done',
+'2027-07-01':'Applications start: check Kuro Games, Hypergryph and about ten other studios',
+'2028-01-10':'Review every open application and follow up'};
+const CV={'2027-06-05':'Education, skills and languages','2027-06-12':'Describe the habit app in five lines','2027-06-19':'Practice interview, then fix weak spots in the CV','2027-06-26':'Second practice interview, then finish the CV'};
+/* First week in full: time, category, label, detail, tag */
+const HM=A(MOOC+'part-8/2-hash-map','Hash Map');
+const WEEK1={
+'2026-12-22':[
+['09:00','java','Must do: ages in a HashMap',`Read ${HM} down to "When Should Hash Maps Be Used?". Store three people's ages, print one, change it, print it again.`,'Java'],
+['10:30','java','List against set','Put "apple", "pear", "apple" into an ArrayList, then a HashSet. The sizes should be 3 and 2.','Java'],
+['13:00','side','Price statistics','Write stats(prices) for the lowest, highest and average. [102.5, 101.0, 105.25, 99.75] should give 99.75, 105.25 and 102.125.','Python'],
+['14:15','trade','Choose one share or fund','Watch the US open at 14:30 without trading and write three sentences on what it did.','Trading'],
+['16:15','java','Word counter, step 1','Count the words in "the cat sat on the mat the end". "the" should be 3, the rest 1. Commit it to GitHub.','Java']],
+'2026-12-23':[
+['09:00','java','Group words by first letter',`Read ${A(MOOC+'part-8/4-grouping-data-using-hash-maps','Grouping data using hash maps')}. Group "cat", "car", "dog", "duck", "ant": two for c, two for d, one for a.`,'Java'],
+['10:30','java','equals and hashCode',`Read ${A(MOOC+'part-8/3-similarity-of-objects','Similarity of objects')}. Put two books with the same title in a HashSet: size 2. Add equals and hashCode: size 1.`,'Java'],
+['13:00','side','Read a price file',`Read ${A(PY+'1-reading-files','Reading files')} down to "Reading CSV files". Make prices.csv with five lines such as 2026-12-21;102.5 and print the highest price.`,'Python'],
+['14:15','jlpt','JLPT, 2 hours','Your own method','JLPT'],
+['16:15','java','Word counter, step 2','Read a text file, use lower case, and remove full stops and commas.','Java'],
+['17:15','algo','Must do: Contains Duplicate',`${A('https://leetcode.com/problems/contains-duplicate/','Open the problem')}. Easy, in Java. Hint: a HashSet can tell you if you have seen a number before.`,'Algorithm']],
+'2026-12-24':[
+['09:00','java','Must do: missing-file message','Make the word counter show a friendly message when the file does not exist, with try-with-resources and catch.','Java'],
+['10:30','java','ArrayList against LinkedList','Add 100,000 numbers to the front of each and time both with System.nanoTime(). Write one sentence on why they differ.','Java'],
+['13:00','side','Write a summary file',`Read ${A(PY+'2-writing-files','Writing files')} down to "Writing CSV files". Save the lowest, highest and average price to summary.csv.`,'Python'],
+['14:15','trade','Cost of one trade','For your chosen share or fund, write down commission, spread and currency fee.','Trading'],
+['16:15','java','Word counter, step 3','Print only the ten most common words, highest first. Then stop early: it is Christmas Eve.','Java']],
+'2026-12-26':[
+['09:00','java','Write Pair&lt;A, B&gt;',`Read ${A(MOOC+'part-12/1-type-parameters','Type parameters')}. Then write a class that holds two values of any type, and use it for a word and its count.`,'Java'],
+['13:00','side','A Trade class','Buy price, sell price, quantity and profit(). Buying 10 at 100 and selling at 104 should give 40.','Python'],
+['14:15','trade','Trading review, 30 min','Reread Tuesday\'s and Thursday\'s notes and write one question you still have.','Trading'],
+['14:45','jlpt','JLPT, 30 min','Your own method','JLPT'],
+['15:15','java','Word counter README','Five lines: what it does, how to run it, example output. Push it to GitHub.','Java'],
+['17:15','algo','Must do: Valid Anagram',`${A('https://leetcode.com/problems/valid-anagram/','Open the problem')}. Easy, in Java. Hint: count each letter, as your word counter counts words.`,'Algorithm']],
+'2026-12-27':[
+['09:00','java','Must do: explain HashMap aloud',`Hash, bucket, then equals, without notes. Then reread ${HM} and fix what you missed.`,'Java'],
+['10:00','java','Contains Duplicate again',`${A('https://leetcode.com/problems/contains-duplicate/','Open the problem')} and solve it from a blank page.`,'Java'],
+['11:00','side','Total profit','Make a list of three Trade objects and print the total profit.','Python']],
+'2026-12-28':[
+['09:00','java','First streams',`Read ${A(MOOC+'part-10/1-handling-collections-as-streams','Handling collections as streams')} to the end of "Intermediate Operations". From 1 to 6, keep the even numbers and add them: 12.`,'Java'],
+['13:00','side','Days the price rose','Load prices.csv into a list of dictionaries and print the dates where the price rose from the day before.','Python'],
+['14:15','java','Print a file with a stream',`Read "Files and Streams" on ${A(MOOC+'part-10/1-handling-collections-as-streams','the same page')}, then print every line of your text file.`,'Java'],
+['16:15','java','Word counter with streams','Rewrite the "ten most common words" part with a stream. The output should not change.','Java'],
+['17:15','algo','Must do: Two Sum',`${A('https://leetcode.com/problems/two-sum/','Open the problem')}. In Java. Hint: store each number and its position in a HashMap.`,'Algorithm']]};
+const mondayOf=k=>K(add(P(k),-((P(k).getDay()+6)%7)));
+const cache2={};
+function tasksV2(k){
+  if(cache2[k])return cache2[k];
+  if(k<V2START)return cache2[k]=tasksV1(k);
+  const dow=P(k).getDay(),ty=dayType(k),jv=pick(JAVA2,k),cp=(pick(CPP2,k)||[''])[0],al=ALG[mondayOf(k)],mwf=[1,3,5].includes(dow);
+  const mk=(time,cat,label,sub,tagName)=>({id:cat+time.replace(':',''),time,cat,label,sub,tagName});
+  let L=tasksV1(k).map(t=>Object.assign({},t));
+  if(WEEK1[k]){
+    L=L.filter(t=>!['java','side','trade','jlpt'].includes(t.cat)).concat(WEEK1[k].map(x=>mk(...x)));
+  } else {
+    const algo=time=>{
+      const p=al&&al[(dow-1)/2];
+      return p?mk(time,'algo',`Algorithm: ${p[0]}`,`${p[1].replace('>'+p[0]+'<','>Open the problem<')}, in Java, 45 min`,'Algorithm')
+              :mk(time,'algo','Algorithm: redo a hard one','Pick the one you found hardest and explain it aloud in Chinese','Algorithm');
+    };
+    const redo=al&&al[Math.min(dow===2?0:dow===4?1:2,al.length-1)];
+    /* no coding before 09:00 */
+    L=L.filter(t=>!(t.time&&t.time<'09:00'&&['side','lc','java'].includes(t.cat)));
+    L=L.flatMap(t=>{
+      if(t.cat==='java'){
+        if(jv){t.sub=t.time==='16:15'&&(ty==='free'||ty==='sat')&&jv[1]?jv[1]:jv[0]}
+        if(k in CV&&t.time==='16:15')return [mk('16:15','job','CV in Chinese, 1 hour',CV[k],'CV')];
+        if(ty==='class'&&mwf&&t.time==='19:30')return [algo('19:30'),mk('20:15','java','Java, 45 min',t.sub,'Java')];
+        if(t.time==='14:15'&&k>='2027-09-11'&&k<='2027-09-30'&&(dow===2||dow===4))return [mk('14:15','job','Job applications','Check studio sites and BOSS直聘, then apply or follow up','Jobs')];
+      }
+      if(t.cat==='trade'&&k>='2027-07-01'&&k<='2027-08-15'&&dow===2)return [mk('14:15','job','Applications and interview practice','Check studio sites and BOSS直聘, apply, then answer three interview questions aloud','Jobs')];
+      if(t.cat==='side'){
+        const c=k>='2027-02-01',lang=c?'C++':'Python';
+        if(t.time==='17:15'){
+          if(mwf)return [algo('17:15')];
+          if(redo)return [mk('17:15',c?'cpp':'side',`${lang}: ${redo[0]} again`,`${redo[1].replace('>'+redo[0]+'<','>Open the problem<')} and solve it in ${lang}, 45 min`,lang)];
+        }
+        if(c)return [mk(t.time,'cpp',t.label.startsWith('Practice')?'C++ practice, 45 min':t.label.replace(/^(Python|C\+\+|C)(?=,)/,'C++'),cp,'C++')];
+      }
+      return [t];
+    });
+  }
+  if(EV2[k]){L=L.filter(t=>t.cat!=='ev');L.unshift({id:'ev',time:'',cat:'ev',label:EV2[k],sub:'',tagName:'Event'})}
+  L.sort((a,b)=>a.time<b.time?-1:a.time>b.time?1:0);
+  return cache2[k]=L;
+}
+let ver='kuro';
+try{if(localStorage.getItem('roadmap-version')==='original')ver='original'}catch(e){}
+const tasks=k=>ver==='kuro'?tasksV2(k):tasksV1(k);
+const hasEvent=k=>!!(EVENTS[k]||(ver==='kuro'&&EV2[k]));
+
 let state={},ready=false,mode='loading',col=null;
 const LS='roadmap-ticks-v1';
 try{state=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){state={}}
@@ -337,7 +502,7 @@ function renderMonth(){
     const k=`${y}-${pad(m+1)}-${pad(dd)}`;
     if(k<START||k>END){out.push(`<span class="m" style="opacity:.35;cursor:default">${dd}</span>`);continue}
     const ty=dayType(k),p=pct(k),miss=k<today&&p===0;
-    out.push(`<button class="m${ty==='class'?' cls':''}${k===today?' today':''}${k===sel?' sel':''}${miss?' miss':''}" data-k="${k}" aria-label="${dd} ${MONL[m]}, ${Math.round(p*100)}% done">${dd}${EVENTS[k]?'<span class="dot"></span>':''}<span class="mb"><i style="width:${p*100}%"></i></span></button>`);
+    out.push(`<button class="m${ty==='class'?' cls':''}${k===today?' today':''}${k===sel?' sel':''}${miss?' miss':''}" data-k="${k}" aria-label="${dd} ${MONL[m]}, ${Math.round(p*100)}% done">${dd}${hasEvent(k)?'<span class="dot"></span>':''}<span class="mb"><i style="width:${p*100}%"></i></span></button>`);
   }
   $('mgrid').innerHTML=out.join('');
   $('mPrev').disabled=K(mon)<='2026-12-01';$('mNext').disabled=K(mon)>='2028-01-01';
@@ -354,7 +519,9 @@ function renderStats(){
   $('sFull').textContent=Object.keys(state).filter(k=>k>=START&&k<=END&&pct(k)>=1).length;
   $('phase').textContent=((pick(PHASE,clampK(today))||['Dec 2026 to Jan 2028'])[0])+' · '+TYPEL[dayType(clampK(today))];
 }
-function renderAll(){renderStrip();renderDay();renderMonth();renderStats()}
+function renderVer(){$('vKuro').setAttribute('aria-pressed',ver==='kuro');$('vOrig').setAttribute('aria-pressed',ver!=='kuro');$('vLinks').hidden=ver!=='kuro'}
+function setVer(v){ver=v;try{localStorage.setItem('roadmap-version',v)}catch(e){}renderAll()}
+function renderAll(){renderVer();renderStrip();renderDay();renderMonth();renderStats()}
 function go(k){sel=clampK(k);const d=P(sel);mon=new Date(d.getFullYear(),d.getMonth(),1);renderAll()}
 
 const busy={},again={};
@@ -373,6 +540,7 @@ $('list').addEventListener('change',e=>{
   state[sel]=day;keepLocal();renderAll();push(sel);if(window.RSync)RSync.touch('planner',sel);
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)go(b.dataset.k)});
+$('vKuro').onclick=()=>setVer('kuro');$('vOrig').onclick=()=>setVer('original');
 $('prev').onclick=()=>go(K(add(P(sel),-1)));$('next').onclick=()=>go(K(add(P(sel),1)));$('tod').onclick=()=>go(today);
 $('mPrev').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()-1,1);renderMonth()};
 $('mNext').onclick=()=>{mon=new Date(mon.getFullYear(),mon.getMonth()+1,1);renderMonth()};
